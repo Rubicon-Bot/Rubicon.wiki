@@ -44,3 +44,13 @@ It comes with two arguments which will be explained in the following:
 In the main part of your `execute(...)` implementation, you are free to use whatever statements you want in order to process the command. But, of course, there are a few guidelines:
 - Don't use things that pause the current thread. The command execution is in the event listener thread so halting the thread will also halt the other features that rely on this system.
 - Always return a Message or null. The command system will automatically respond to the invoker with Message provided in your return statement. It will send and delete it in a regular schedule. You can return null, this means that the command manager won't respond for you. Returning null is highly unrecommended as you have to handle the sending and deletion of your response yourself. Not responding at all might be confusing as the invoking user does not get a feedback.
+
+### Registering your CommandHandler
+To get your command working, you still have to register it. Registering a CommandHandler means routing all of it's aliases to it's execution. It is really simple, just insert `commandManager.registerCommandHandler(commandHandlerInstance);` in the `registerCommandHandlers()` method in [RubiconBot](https://github.com/Rubicon-Bot/Rubicon/blob/master/src/main/java/fun/rubicon/RubiconBot.java) and replace the _commandHandlerInstance_ parameter with an instance of your CommandHandler.
+```
+private void registerCommandHandlers() {
+    // ...other command registrations
+    commandManager.registerCommandHandler(new MakeMeRichCommandHandler());
+}
+```
+In theory, you can register commands whenever and from whereever you want but in most cases it is practical to have them bundled together.
