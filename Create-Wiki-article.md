@@ -1,3 +1,5 @@
+If you want to help us with creating the command docs, you can follow this scheme. If you completed a article please create a [issue](https://github.com/Rubicon-Bot/Rubicon/issues) and insert your doc article.
+
 ## Description
 Insert here a little description of the command.
 - What can you do with that command
